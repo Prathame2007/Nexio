@@ -1,387 +1,335 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mobile Surety Services | Protecting Your Mobile World</title>
-  <meta name="description" content="Trusted mobile surety and security services: theft protection, device insurance, data safety, and 24/7 assistance." />
+  <title>Pro Custom ROM Service | Faster, Cleaner Android</title>
+  <meta name="description" content="Premium custom ROM setup, root, debloat, and performance tuning. Safe process, verified ownership, and post‑flash support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <style>
-    :root{
-      --bg:#0d1117;
-      --card:#111827;
-      --text:#e5e7eb;
-      --muted:#9ca3af;
-      --brand:#3b82f6;
-      --brand-2:#22c55e;
-      --accent:#f59e0b;
-      --danger:#ef4444;
-      --radius:14px;
-      --shadow:0 10px 30px rgba(0,0,0,.25);
-      --max:1100px;
+    :root {
+      --bg: #0b0f12;
+      --card: #12181e;
+      --text: #e7edf3;
+      --muted: #a7b1bb;
+      --brand: #5eead4;
+      --brand-2: #60a5fa;
+      --danger: #f87171;
+      --ok: #34d399;
+      --ring: rgba(94,234,212,.35);
     }
-    @media (prefers-color-scheme: light){
-      :root{ --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --shadow:0 10px 25px rgba(2,6,23,.08); }
-      body{ background-image: radial-gradient(600px 200px at 50% -10%, #dbeafe80, transparent); }
-    }
-    *{ box-sizing:border-box }
-    html,body{ margin:0; padding:0 }
-    body{
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-      background: var(--bg);
-      color: var(--text);
-      line-height:1.6;
-    }
-    a{ color: var(--brand); text-decoration: none }
-    img{ max-width:100%; height:auto; display:block }
-    .container{ width:100%; max-width: var(--max); margin:0 auto; padding: 0 20px }
-    .btn{
-      display:inline-block; border:0; padding:12px 18px; border-radius:10px; font-weight:600;
-      background:linear-gradient(135deg, var(--brand), #6ee7b7);
-      color:#fff; box-shadow: var(--shadow); cursor:pointer; transition: transform .1s ease;
-    }
-    .btn:hover{ transform: translateY(-1px) }
-    .btn-outline{
-      background: transparent; color: var(--text); border:1px solid #334155; box-shadow:none;
-    }
-    header{
-      position: sticky; top:0; z-index:1000; backdrop-filter: blur(10px);
-      background: color-mix(in oklab, var(--bg) 85%, transparent);
-      border-bottom:1px solid #1f2937;
-    }
-    .nav{ display:flex; align-items:center; justify-content:space-between; padding:14px 0 }
-    .brand{ display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px }
-    .logo{
-      width:34px; height:34px; border-radius:8px;
-      background: conic-gradient(from 120deg, var(--brand), var(--brand-2), var(--accent));
-      box-shadow: var(--shadow);
-    }
-    .menu{ display:flex; gap:18px; align-items:center }
-    .menu a{ color: var(--text); opacity:.9 }
-    .menu a:hover{ opacity:1 }
-    .hamburger{ display:none; background:transparent; border:0; color:var(--text); font-size:24px; }
-    @media (max-width: 800px){
-      .menu{ display:none; position: absolute; top:60px; left:0; right:0; padding:12px 20px; background: var(--card); border-bottom:1px solid #1f2937 }
-      .menu.show{ display:flex; flex-direction:column; gap:12px }
-      .hamburger{ display:block }
-    }
-
-    /* Hero */
-    .hero{
-      padding: 60px 0 32px;
-      background:
-        radial-gradient(800px 220px at 20% -10%, #3b82f61f, transparent),
-        radial-gradient(800px 220px at 80% -10%, #22c55e1f, transparent);
-    }
-    .hero-grid{ display:grid; grid-template-columns: 1.2fr 1fr; gap:36px; align-items:center }
-    @media (max-width: 900px){ .hero-grid{ grid-template-columns: 1fr } }
-    .badge{
-      display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px;
-      background: #0b1220; color:#9cc2ff; border:1px solid #1f2a44; font-size:12px;
-    }
-    .title{ font-size: clamp(30px, 3.8vw, 48px); line-height:1.1; margin:12px 0 10px }
-    .subtitle{ color: var(--muted); max-width: 60ch }
-    .cta-row{ display:flex; gap:12px; margin-top:20px; flex-wrap:wrap }
-    .hero-card{
-      background: var(--card); padding:18px; border-radius: var(--radius); box-shadow: var(--shadow); border:1px solid #1f2937;
-    }
-    .hero-card h3{ margin:0 0 6px; font-size:18px }
-    .hero-list{ margin:0; padding:0; list-style:none; display:grid; gap:8px }
-    .hero-list li{ display:flex; gap:8px; align-items:flex-start }
-    .check{ color: var(--brand-2) }
-
-    /* Sections */
-    section{ padding: 42px 0 }
-    .section-title{ font-size:28px; margin:0 0 6px }
-    .section-sub{ color: var(--muted); margin:0 0 22px }
-
-    /* Services */
-    .grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:18px }
-    @media (max-width: 900px){ .grid{ grid-template-columns: 1fr 1fr } }
-    @media (max-width: 620px){ .grid{ grid-template-columns: 1fr } }
-    .card{ background: var(--card); border:1px solid #1f2937; border-radius: var(--radius); padding:18px; box-shadow: var(--shadow) }
-    .card h3{ margin:0 0 8px }
-    .muted{ color: var(--muted) }
-
-    /* Plans */
-    .plans{ display:grid; grid-template-columns: repeat(3, 1fr); gap:18px }
-    @media (max-width: 900px){ .plans{ grid-template-columns: 1fr } }
-    .plan{ position:relative; overflow:hidden }
-    .popular::after{
-      content:"Popular";
-      position:absolute; top:14px; right:-38px; transform: rotate(35deg);
-      background: var(--accent); color:#111; font-weight:700; padding:6px 52px;
-    }
-    .price{ font-size:30px; font-weight:800 }
-    .small{ font-size:13px; color: var(--muted) }
-
-    /* Testimonials */
-    .testis{ display:grid; grid-template-columns: repeat(3, 1fr); gap:18px }
-    @media (max-width: 900px){ .testis{ grid-template-columns: 1fr } }
-    .quote{ font-style: italic }
-
-    /* FAQ */
-    details{ background: var(--card); padding:14px 16px; border-radius:12px; border:1px solid #1f2937 }
-    details+details{ margin-top:10px }
-
-    /* Contact */
-    form{ display:grid; gap:12px }
-    input, textarea, select{
-      width:100%; padding:12px 12px; border-radius:10px; border:1px solid #1f2937; background:#0b1220; color: var(--text);
-    }
-    @media (prefers-color-scheme: light){
-      input, textarea, select{ background:#fff; border-color:#e5e7eb }
-    }
-    .note{ font-size:13px; color: var(--muted) }
-
-    footer{
-      padding:20px 0 50px; color: var(--muted); border-top:1px solid #1f2937; margin-top:30px;
+    * { box-sizing: border-box }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif }
+    a { color: var(--brand) }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px }
+    header { position: sticky; top: 0; backdrop-filter: blur(8px); background: rgba(11,15,18,.7); border-bottom: 1px solid #1e252c; z-index: 50 }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0 }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .3px }
+    .logo-badge { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); display: grid; place-items: center; color: #0b0f12; font-weight: 900 }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #0b0f12; font-weight: 700; border: 0; cursor: pointer; text-decoration: none }
+    .btn.secondary { background: #1b232b; color: var(--text); border: 1px solid #26303a }
+    .btn.small { padding: 8px 12px; font-weight: 600 }
+    .tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #112028; color: var(--brand); border: 1px solid #1d3139; font-size: 12px; letter-spacing: .3px }
+    .hero { padding: 72px 0 36px; }
+    .hero h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.15; margin: 14px 0 }
+    .hero p { color: var(--muted); max-width: 720px }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px }
+    .grid { display: grid; gap: 16px }
+    .card { background: var(--card); border: 1px solid #1b232b; border-radius: 14px; padding: 18px }
+    .card h3 { margin: 0 0 6px 0 }
+    section { padding: 32px 0 }
+    .kpis { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 14px }
+    .kpi { background: #0f151b; border: 1px solid #1b232b; border-radius: 12px; padding: 12px; color: var(--muted) }
+    .kpi strong { color: var(--text); font-size: 18px }
+    .list { display: grid; gap: 10px; margin: 10px 0 0 }
+    .list li { list-style: none; display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start }
+    .dot { width: 10px; height: 10px; border-radius: 2px; margin-top: 6px; background: linear-gradient(135deg, var(--brand), var(--brand-2)) }
+    .cols-3 { display: grid; grid-template-columns: 1fr; gap: 16px }
+    .cols-2 { display: grid; grid-template-columns: 1fr; gap: 16px }
+    .price { font-size: 22px; font-weight: 800 }
+    .muted { color: var(--muted) }
+    .faq details { background: var(--card); border: 1px solid #1b232b; border-radius: 12px; padding: 12px 14px }
+    .faq summary { cursor: pointer; font-weight: 600 }
+    .testi { display: grid; gap: 12px }
+    .contact { display: grid; gap: 14px }
+    input, select, textarea { width: 100%; padding: 12px 12px; border-radius: 10px; border: 1px solid #26303a; background: #0f151b; color: var(--text) }
+    input:focus, textarea:focus, select:focus { outline: 2px solid var(--ring); border-color: transparent }
+    footer { padding: 28px 0 60px; color: var(--muted) }
+    .tiny { font-size: 12px; line-height: 1.45 }
+    @media (min-width: 720px) {
+      .cols-3 { grid-template-columns: repeat(3, 1fr) }
+      .cols-2 { grid-template-columns: repeat(2, 1fr) }
+      .hero { padding: 96px 0 48px }
+      .kpis { grid-template-columns: repeat(4,1fr) }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav">
-      <div class="brand">
-        <div class="logo" aria-hidden="true"></div>
-        <span>Nexio</span>
-      </div>
+    <div class="container">
       <nav>
-        <button class="hamburger" aria-label="Toggle menu">☰</button>
-        <div class="menu" id="menu">
-          <a href="#home">Home</a>
-          <a href="#services">Services</a>
-          <a href="#plans">Plans</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact" class="btn">Get Protected</a>
+        <div class="logo">
+          <div class="logo-badge">R</div>
+          <span>ROM Studio</span>
+        </div>
+        <div class="nav-links">
+          <a class="btn small secondary" href="#services">Services</a>
+          <a class="btn small secondary" href="#devices">Devices</a>
+          <a class="btn small secondary" href="#pricing">Pricing</a>
+          <a class="btn small" href="#contact">Book a Slot</a>
         </div>
       </nav>
     </div>
   </header>
 
-  <main id="home" class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="badge">🔒 Mobile Surety You Can Trust</span>
-        <h1 class="title">Protecting Your Mobile World, 24/7</h1>
-        <p class="subtitle">From theft protection and device insurance to data recovery and emergency assistance — we secure your phone and your peace of mind.</p>
-        <div class="cta-row">
-          <a href="#plans" class="btn">See Plans</a>
-          <a href="#contact" class="btn btn-outline">Talk to an Expert</a>
-          <a href="https://play.google.com/store/apps/details?id=YOUR_APP_ID" 
-   class="btn"
-   style="background:linear-gradient(135deg,#34d399,#059669)">
-   Download Our Free App
-</a>
-
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="tag">Professional Custom ROM Setup</span>
+        <h1>Faster, Cleaner Android — Safely Installed for You</h1>
+        <p>We install and fine‑tune leading custom ROMs with owner verification, safe backup guidance, and post‑flash support. Get a smooth, private, bloat‑free experience without the headaches.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#contact">Book a Slot</a>
+          <a class="btn secondary" href="#pricing">See Pricing</a>
         </div>
-        <p class="note" style="margin-top:10px">Serving customers across India. Fast claim support and zero-hassle onboarding.</p>
-      </div>
-      <div class="hero-card">
-        <h3>Why choose us</h3>
-        <ul class="hero-list">
-          <li><span class="check">✔</span> Instant digital onboarding and eKYC</li>
-          <li><span class="check">✔</span> Theft and accidental damage coverage</li>
-          <li><span class="check">✔</span> SIM block, data lock, and remote wipe</li>
-          <li><span class="check">✔</span> 24/7 helpline with multilingual support</li>
-        </ul>
-      </div>
-    </div>
-  </main>
-
-  <section id="services">
-    <div class="container">
-      <h2 class="section-title">Services</h2>
-      <p class="section-sub">Clear protection for the things you rely on every day.</p>
-      <div class="grid">
-        <div class="card">
-          <h3>Device Theft Protection</h3>
-          <p class="muted">Rapid SIM block, police FIR guidance, and claim assistance to minimize loss.</p>
-        </div>
-        <div class="card">
-          <h3>Accidental Damage Cover</h3>
-          <p class="muted">Screen breakage and liquid damage support with authorized repair partners.</p>
-        </div>
-        <div class="card">
-          <h3>Malware & Data Security</h3>
-          <p class="muted">App scanning, phishing alerts, and secure backup recommendations.</p>
-        </div>
-        <div class="card">
-          <h3>Data Recovery & Remote Wipe</h3>
-          <p class="muted">Help recovering contacts, media, and safely wiping lost devices.</p>
-        </div>
-        <div class="card">
-          <h3>SIM & Identity Support</h3>
-          <p class="muted">SIM-swap monitoring and quick actions to protect your accounts.</p>
-        </div>
-        <div class="card">
-          <h3>Priority Claim Desk</h3>
-          <p class="muted">Guided claims with status updates and transparent timelines.</p>
+        <div class="kpis">
+          <div class="kpi"><strong>2500+</strong><br/>successful flashes</div>
+          <div class="kpi"><strong>4.9/5</strong><br/>customer rating</div>
+          <div class="kpi"><strong>7‑day</strong><br/>after‑care support</div>
+          <div class="kpi"><strong>Same‑day</strong><br/>slots available</div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="plans">
-    <div class="container">
-      <h2 class="section-title">Plans</h2>
-      <p class="section-sub">Simple, transparent pricing. No hidden fees.</p>
-      <div class="plans">
-        <div class="card plan">
-          <h3>Starter</h3>
-          <p class="muted">For everyday users</p>
-          <p class="price">₹99<span class="small">/month</span></p>
-          <ul class="hero-list">
-            <li><span class="check">✔</span> Theft alerts & SIM block</li>
-            <li><span class="check">✔</span> Basic malware protection</li>
-            <li><span class="check">✔</span> Email support</li>
+    <section id="services">
+      <div class="container grid cols-3">
+        <div class="card">
+          <h3>Custom ROM Install</h3>
+          <p class="muted">LineageOS, crDroid, Pixel Experience and more — clean flash with integrity checks.</p>
+          <ul class="list">
+            <li><span class="dot"></span><span>Safety checks and verification</span></li>
+            <li><span class="dot"></span><span>OTA/update guidance</span></li>
           </ul>
-          <p><a class="btn" href="#contact">Choose Starter</a></p>
         </div>
-        <div class="card plan popular">
-          <h3>Secure+</h3>
-          <p class="muted">Best for most people</p>
-          <p class="price">₹199<span class="small">/month</span></p>
-          <ul class="hero-list">
-            <li><span class="check">✔</span> Accidental damage help</li>
-            <li><span class="check">✔</span> Advanced malware shield</li>
-            <li><span class="check">✔</span> Priority claim desk</li>
+        <div class="card">
+          <h3>Root & Magisk</h3>
+          <p class="muted">Optional root with curated modules and SafetyNet/Play Integrity advice.</p>
+          <ul class="list">
+            <li><span class="dot"></span><span>Module setup and hygiene</span></li>
+            <li><span class="dot"></span><span>App compatibility guidance</span></li>
           </ul>
-          <p><a class="btn" href="#contact">Choose Secure+</a></p>
         </div>
-        <div class="card plan">
-          <h3>Family Pack</h3>
-          <p class="muted">Up to 4 devices</p>
-          <p class="price">₹399<span class="small">/month</span></p>
-          <ul class="hero-list">
-            <li><span class="check">✔</span> Everything in Secure+</li>
-            <li><span class="check">✔</span> SIM-swap monitoring</li>
-            <li><span class="check">✔</span> 24/7 helpline</li>
+        <div class="card">
+          <h3>Debloat & Performance</h3>
+          <p class="muted">Remove bloat, optimize kernel and scheduler for battery and responsiveness.</p>
+          <ul class="list">
+            <li><span class="dot"></span><span>Battery‑first tuning</span></li>
+            <li><span class="dot"></span><span>Per‑app controls</span></li>
           </ul>
-          <p><a class="btn" href="#contact">Choose Family</a></p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="testimonials">
-    <div class="container">
-      <h2 class="section-title">What customers say</h2>
-      <p class="section-sub">Real stories from people we’ve helped.</p>
-      <div class="testis">
-        <div class="card">
-          <p class="quote">“Lost my phone in Pune. They blocked the SIM, helped with FIR, and guided the claim. Smooth experience.”</p>
-          <p class="muted">— A. Kulkarni</p>
-        </div>
-        <div class="card">
-          <p class="quote">“Screen cracked on day 3. Their partner repaired it quickly. Worth it.”</p>
-          <p class="muted">— R. Shaikh</p>
-        </div>
-        <div class="card">
-          <p class="quote">“Phishing attempt flagged just in time. Saved my wallet apps.”</p>
-          <p class="muted">— N. Deshmukh</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="container">
-      <h2 class="section-title">FAQ</h2>
-      <p class="section-sub">Short answers to common questions.</p>
-      <details>
-        <summary>How fast can you help if my phone is stolen?</summary>
-        <p>Immediately. We guide SIM block, device tracking, and claim initiation right away.</p>
-      </details>
-      <details>
-        <summary>Do you cover all phone brands?</summary>
-        <p>Yes, most major brands are supported. Coverage may vary by model and condition.</p>
-      </details>
-      <details>
-        <summary>Is there a waiting period?</summary>
-        <p>Some benefits may have a short waiting period after onboarding. We keep it transparent.</p>
-      </details>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <h2 class="section-title">Get protected</h2>
-      <p class="section-sub">Tell us a bit about your device. We’ll get back within one business day.</p>
-      <div class="grid" style="grid-template-columns: 1.2fr 1fr">
-        <form id="contactForm" aria-label="Contact form">
-          <div style="display:grid; gap:10px; grid-template-columns: 1fr 1fr">
-            <div><label for="name" class="small">Full name</label><input id="name" name="name" required placeholder="Your name" /></div>
-            <div><label for="phone" class="small">Phone</label><input id="phone" name="phone" required placeholder="+91 ..." /></div>
-          </div>
-          <div><label for="email" class="small">Email</label><input id="email" name="email" type="email" required placeholder="you@example.com" /></div>
-          <div><label for="device" class="small">Device brand/model</label><input id="device" name="device" placeholder="e.g., Samsung S24, iPhone 15" /></div>
+    <section id="devices">
+      <div class="container card">
+        <h3>Supported Devices</h3>
+        <p class="muted">Popular models from Xiaomi/Redmi/Poco, OnePlus, Nothing, Motorola, Pixel, and select Samsung (bootloader‑unlockable models).</p>
+        <div class="grid cols-2">
           <div>
-            <label for="plan" class="small">Interested plan</label>
-            <select id="plan" name="plan">
-              <option>Secure+</option>
-              <option>Starter</option>
-              <option>Family Pack</option>
-            </select>
+            <ul class="list">
+              <li><span class="dot"></span><span>Poco F‑series, Redmi Note series</span></li>
+              <li><span class="dot"></span><span>OnePlus 6–11, Nord series</span></li>
+              <li><span class="dot"></span><span>Nothing Phone (1)/(2)</span></li>
+            </ul>
           </div>
-          <div><label for="msg" class="small">Message</label><textarea id="msg" name="msg" rows="4" placeholder="Share any details or questions"></textarea></div>
-          <button class="btn" type="submit">Request callback</button>
-          <p class="note">Or reach us at <a href="tel:+910000000000">+91 9322961032</a> • <a href="mailto:prathameshwaghmare07@gmail.com">prathameshwaghmare07@gmail.com</a></p>
-        </form>
+          <div>
+            <ul class="list">
+              <li><span class="dot"></span><span>Motorola G/Edge series</span></li>
+              <li><span class="dot"></span><span>Google Pixel 3–8</span></li>
+              <li><span class="dot"></span><span>Samsung models that support BL unlock</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="muted tiny">Don’t see your device? Share model number and current build in the booking form.</p>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container grid cols-3">
         <div class="card">
-          <h3>Office</h3>
-          <p class="muted">Nexio<br/>Mahagovn Road, Yavtmal , Maharashtra</p>
-          <h3 style="margin-top:16px">Hours</h3>
-          <p class="muted">Mon–Sat: 9:30–18:30 IST</p>
-          <h3 style="margin-top:16px">Compliance</h3>
-          <p class="muted">We follow standard data protection practices and only request information necessary to assist you.</p>
+          <h3>Basic Flash</h3>
+          <p class="muted">Clean install + verification</p>
+          <div class="price"></div>
+          <ul class="list">
+            <li><span class="dot"></span><span>ROM flash and setup</span></li>
+            <li><span class="dot"></span><span>Integrity checks</span></li>
+          </ul>
+          <a class="btn" href="#contact">Book</a>
+        </div>
+        <div class="card">
+          <h3>Pro Setup</h3>
+          <p class="muted">Flash + debloat + Magisk</p>
+          <div class="price"></div>
+          <ul class="list">
+            <li><span class="dot"></span><span>Debloat & tuning</span></li>
+            <li><span class="dot"></span><span>Root & module setup</span></li>
+          </ul>
+          <a class="btn" href="#contact">Book</a>
+        </div>
+        <div class="card">
+          <h3>Unbrick/Complex</h3>
+          <p class="muted">Assessment + quote</p>
+          <div class="price">From </div>
+          <ul class="list">
+            <li><span class="dot"></span><span>EDL/fastboot workflows</span></li>
+            <li><span class="dot"></span><span>Case‑by‑case</span></li>
+          </ul>
+          <a class="btn" href="#contact">Start Assessment</a>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="container">
+        <p class="muted tiny">Add‑ons: Backup/restore ₹499, Kernel tune ₹499. Pricing may vary for rare devices or locked/encrypted states.</p>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container grid cols-3">
+        <div class="card">
+          <h3>1. Assessment</h3>
+          <p class="muted">We confirm model, build, bootloader status, and your goals (battery, privacy, performance).</p>
+        </div>
+        <div class="card">
+          <h3>2. Backup & Unlock</h3>
+          <p class="muted">You back up data; with proof of ownership we help unlock the bootloader when applicable.</p>
+        </div>
+        <div class="card">
+          <h3>3. Flash & Verify</h3>
+          <p class="muted">We flash, verify integrity, run checks, and walk you through updates and safety.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="container grid">
+        <h3>FAQs</h3>
+        <details><summary>Will this void my warranty?</summary><p class="muted">Bootloader unlocking may void warranty on many brands. Some allow relock on stock ROM. We’ll advise for your model.</p></details>
+        <details><summary>Is my data safe?</summary><p class="muted">Flashing can wipe data. We guide backups, but you are responsible for your data. We do not keep your data.</p></details>
+        <details><summary>Is this legal?</summary><p class="muted">We only work on devices you own and do not bypass FRP, DRM, or carrier locks. Proof of ownership is required.</p></details>
+        <details><summary>Turnaround time?</summary><p class="muted">Most jobs: 1–3 hours with an appointment. Complex/unbrick cases vary.</p></details>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="container grid cols-2">
+        <div class="card">
+          <p>“Phone feels brand new. Battery life jumped and no ads. Worth it.”</p>
+          <p class="muted tiny">— A. Mehta</p>
+        </div>
+        <div class="card">
+          <p>“They explained each step and handled backups properly. Smooth experience.”</p>
+          <p class="muted tiny">— R. Khan</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container card">
+        <h3>Book a Slot</h3>
+        <p class="muted">mahagon yavatmal • In‑person and remote service available. UPI, cards, and wallets accepted.</p>
+        <form class="contact" id="bookingForm">
+          <div class="cols-2">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="phone">WhatsApp/Phone</label>
+              <input id="phone" name="phone" placeholder="+91‑XXXXXXXXXX" required />
+            </div>
+          </div>
+          <div class="cols-2">
+            <div>
+              <label for="device">Device & Model</label>
+              <input id="device" name="device" placeholder="e.g., Poco F3 / M2012K11AG" required />
+            </div>
+            <div>
+              <label for="build">Current Build</label>
+              <input id="build" name="build" placeholder="Settings → About phone → Build number" />
+            </div>
+          </div>
+          <div class="cols-2">
+            <div>
+              <label for="service">Service</label>
+              <select id="service" name="service">
+                <option>Basic Flash</option>
+                <option>Pro Setup</option>
+                <option>Unbrick/Complex</option>
+              </select>
+            </div>
+            <div>
+              <label for="slot">Preferred Date/Time</label>
+              <input id="slot" name="slot" type="datetime-local" />
+            </div>
+          </div>
+          <div>
+            <label for="notes">Notes / Goals</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Battery focus, privacy, specific ROM, etc."></textarea>
+          </div>
+          <div class="cols-2">
+            <button class="btn" type="submit">Request Booking</button>
+            <a class="btn secondary" href="https://wa.me/919322961032" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          </div>
+          <p class="tiny muted">By requesting a slot, you confirm you own the device and consent to bootloader unlock/flash where required.</p>
+        </form>
+      </div>
+    </section>
+  </main>
 
   <footer>
     <div class="container">
-      <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
-        <p>© <span id="year"></span> Nexio. All rights reserved to waghmare .</p>
-        <p><a href="#home">Back to top ↑</a></p>
-      </div>
-    </div>
+      <p class="tiny">© <span id="year"></span> ROM Studio. We do not work on lost or locked devices, or bypass security protections. Terms provided on request.</p>
   </footer>
 
   <script>
-    // Mobile menu toggle
-    const btn = document.querySelector('.hamburger');
-    const menu = document.getElementById('menu');
-    btn?.addEventListener('click', ()=> menu.classList.toggle('show'));
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
 
-    // Smooth scroll for internal links
-    document.querySelectorAll('a[href^="#"]').forEach(a=>{
-      a.addEventListener('click', e=>{
-        const id = a.getAttribute('href');
-        if(id.length>1){
-          e.preventDefault();
-          document.querySelector(id)?.scrollIntoView({behavior:'smooth', block:'start'});
-          menu.classList.remove('show');
-        }
-      });
-    });
+    var name = document.getElementById('name').value;
+    var phone = document.getElementById('phone').value;
+    var service = document.getElementById('service').value;
+    var device = document.getElementById('device').value;
+    var notes = document.getElementById('notes').value;
 
-    // Simple form validation + demo submit
-    const form = document.getElementById('contactForm');
-    form?.addEventListener('submit', (e)=>{
-      e.preventDefault();
-      const data = Object.fromEntries(new FormData(form).entries());
-      // Basic checks
-      const phoneOk = /^\+?\d[\d\s-]{7,}$/.test(data.phone||'');
-      if(!phoneOk){ alert('Please enter a valid phone number.'); return; }
-      if(!data.name || !data.email){ alert('Name and email are required.'); return; }
-      // Demo response
-      alert('Thanks! Your request has been received. We will contact you shortly.');
-      form.reset();
-    });
+    var message = `Name: ${name}\nPhone: ${phone}\nService: ${service}\nDevice: ${device}\nNotes: ${notes}`;
+    var whatsappLink = `https://wa.me/919322961032?text=${encodeURIComponent(message)}`;
+    
+    window.open(whatsappLink, '_blank');
+  });
+</script>
 
-    // Year
-    document.getElementById('year').textContent = new Date().getFullYear();
+
+  <!-- Structured Data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "ROM Studio",
+    "image": "https://example.com/logo.png",
+    "description": "Professional custom ROM installation, root, debloat, and performance tuning in Mumbai with remote options.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Goregaon",
+      "addressRegion": "Maharashtra",
+      "addressCountry": "IN"
+    },
+    "areaServed": "IN",
+    "telephone": "+91-9322961032",
+    "url": "https://yourdomain.in",
+    "sameAs": ["https://wa.me/919322961032"],
+    "openingHours": "Mo-Su 10:00-20:00",
+    "priceRange": "₹₹"
+  }
   </script>
 </body>
 </html>
